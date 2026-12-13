@@ -24,7 +24,7 @@
 
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       background: #1b1b1f;
       border: 1px solid #2b2b32;
       border-radius: 16px;
@@ -43,33 +43,7 @@
       font-size: 0.92rem;
       color: #a1a1aa;
       line-height: 1.5;
-      margin-bottom: 20px;
-    }
-
-    .presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 20px;
-    }
-
-    .preset-btn {
-      background: #26262d;
-      color: #d4d4d8;
-      border: 1px solid #383842;
-      border-radius: 8px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .preset-btn.active {
-      background: #3b82f6;
-      border-color: #60a5fa;
-      color: #ffffff;
-      font-weight: 600;
+      margin-bottom: 22px;
     }
 
     .open-btn {
@@ -108,15 +82,8 @@
       Bấm nút bên dưới để mở trang ở cửa sổ đúng kích thước thiết kế, giữ nguyên toàn bộ tính năng.
     </p>
 
-    <div class="presets" role="group" aria-label="Chọn kích thước cửa sổ">
-      <button type="button" class="preset-btn active" data-w="1366" data-h="768">1366 × 768</button>
-      <button type="button" class="preset-btn" data-w="1280" data-h="720">1280 × 720</button>
-      <button type="button" class="preset-btn" data-w="1024" data-h="768">1024 × 768</button>
-      <button type="button" class="preset-btn" data-w="430" data-h="800">430 × 800 (Mobile)</button>
-    </div>
-
     <button type="button" id="openBtn" class="open-btn">
-      Mở cửa sổ Rylover (1366 × 768)
+      Mở Rylover
     </button>
 
     <div id="status" class="status"></div>
@@ -124,30 +91,18 @@
 
   <script>
     const TARGET_URL = "https://tvcpro05.my.canva.site/rylover";
-
-    let selectedW = 1366;
-    let selectedH = 768;
+    const TARGET_WIDTH = 1366;
+    const TARGET_HEIGHT = 768;
 
     const openBtn = document.getElementById("openBtn");
     const statusEl = document.getElementById("status");
-    const presetBtns = document.querySelectorAll(".preset-btn");
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        presetBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedW = Number(btn.dataset.w);
-        selectedH = Number(btn.dataset.h);
-        openBtn.textContent = `Mở cửa sổ Rylover (${selectedW} × ${selectedH})`;
-      });
-    });
 
     openBtn.addEventListener("click", () => {
-      const availW = window.screen.availWidth || 1366;
-      const availH = window.screen.availHeight || 768;
+      const availW = window.screen.availWidth || TARGET_WIDTH;
+      const availH = window.screen.availHeight || TARGET_HEIGHT;
 
-      const width = Math.min(selectedW, availW);
-      const height = Math.min(selectedH, availH);
+      const width = Math.min(TARGET_WIDTH, availW);
+      const height = Math.min(TARGET_HEIGHT, availH);
       const left = Math.max(0, Math.round((availW - width) / 2));
       const top = Math.max(0, Math.round((availH - height) / 2));
 
